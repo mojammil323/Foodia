@@ -108,7 +108,7 @@
             </div>
             <div class="col-4">
 
-                <form action="{{ route('pay.now') }}" method="POST">
+                <form action="" method="POST">
                     @csrf
 
                     <div class="d-flex">
@@ -146,9 +146,7 @@
 
                    <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">Place Order</button>
 
-
-
-
+                   
                 </form>
 
 

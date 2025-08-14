@@ -159,11 +159,7 @@ class OrderController extends Controller
 
 
 
-    public function order()
-    {
-       return view("home.success");
-    }
-
+   
 
 
 

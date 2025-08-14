@@ -27,13 +27,13 @@ Route::middleware("auth")->group(function () {
         Route::get("/cart", "cart")->name("cart");
         Route::match(["get", "post"], "/checkout", "checkout")->name("checkout");
 
-        // //payment gateway
-        Route::post('/payment/start', 'order')->name('pay.now');
-        Route::post('/payment/status', 'paymentCallback')->name('status');
+        //payment gateway
+        // Route::post('/payment/start', 'order')->name('pay.now');
+        // Route::post('/payment/status', 'paymentCallback')->name('status');
 
         
 
-        Route::get('/success','order')->name('oder.success');
+        // Route::get('/success','order')->name('oder.success');
     });
 
 
