@@ -11,6 +11,7 @@ use App\Http\Controllers\HomeController;
 
 
 //home controller
+// 
 Route::controller(HomeController::class)->group(function () {
     Route::get("/", "index")->name("home.index");
     Route::match(["get", "post"], "/login", "login")->name("login");
