@@ -28,12 +28,11 @@ Route::middleware("auth")->group(function () {
         Route::match(["get", "post"], "/checkout", "checkout")->name("checkout");
 
         //payment gateway
-        // Route::post('/payment/start', 'order')->name('pay.now');
-        // Route::post('/payment/status', 'paymentCallback')->name('status');
 
-        
+        Route::post('/create-order', 'createOrder')->name('create.order');
+        Route::post('/payment-success', 'paymentSuccess')->name('payment.success');
 
-        // Route::get('/success','order')->name('oder.success');
+
     });
 
 

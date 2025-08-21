@@ -133,11 +133,12 @@ class OrderController extends Controller
 
         }
 
-       
+
 
         // Agar POST request aayi hai to address save karo
         if ($req->isMethod("post")) {
             $validated = $req->validate([
+                "fullname" => "required",
                 "street_name" => "required",
                 "landmark" => "required",
                 "area" => "required",
@@ -157,10 +158,38 @@ class OrderController extends Controller
         return view('home.checkout', compact('addresses', 'net_payable'));
     }
 
+    // payment gateay
 
+    public function createOrder(Request $request)
+    {
+        $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
 
-   
+        // Order create
+        $order = $api->order->create([
+            'receipt' => 'order_rcptid_11',
+            'amount' => $request->amount * 100, // paise me
+            'currency' => 'INR'
+        ]);
 
+        return view('home.razorpay', [
+            'orderId' => $order['id'],
+            'amount' => $request->amount * 100,
+            'key' => env('RAZORPAY_KEY')
+        ]);
+    }
 
-
+    public function paymentSuccess(Request $request)
+    {
+        // yaha tum DB update karoge order ko "paid" status ke sath
+        return "Payment Successful! 🎉";
+    }
 }
+
+
+
+
+
+
+
+
+
